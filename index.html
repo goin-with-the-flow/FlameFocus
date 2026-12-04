@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rengoku Focus</title>
+  <meta name="theme-color" content="#180D0A" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      background-color: #180D0A;
+      color: #FBF4E9;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .font-display, .font-serif {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .fixed { position: fixed; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .z-0 { z-index: 0; }
+    .z-10 { z-index: 10; }
+    .z-50 { z-index: 50; }
+    .pointer-events-none { pointer-events: none; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-hidden { overflow-x: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .shrink-0 { flex-shrink: 0; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-stretch { align-items: stretch; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .cursor-pointer { cursor: pointer; }
+    .select-none { user-select: none; }
+
+    .min-h-screen { min-height: 100vh; }
+    .min-h-\[160px\] { min-height: 160px; }
+    .min-h-\[180px\] { min-height: 180px; }
+    .min-h-\[470px\] { min-height: 470px; }
+    .max-h-28 { max-height: 7rem; }
+    .max-h-60 { max-height: 15rem; }
+    .max-h-64 { max-height: 16rem; }
+    .max-h-\[300px\] { max-height: 300px; }
+    .max-h-\[520px\] { max-height: 520px; }
+    .max-h-\[85vh\] { max-height: 85vh; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-\[70\%\] { max-width: 70%; }
+    .max-w-\[82\%\] { max-width: 82%; }
+    .max-w-\[85\%\] { max-width: 85%; }
+    .min-w-\[180px\] { min-width: 180px; }
+    .w-full { width: 100%; }
+    .w-5 { width: 1.25rem; }
+    .h-5 { height: 1.25rem; }
+    .w-8 { width: 2rem; }
+    .h-8 { height: 2rem; }
+    .w-10 { width: 2.5rem; }
+    .h-10 { height: 2.5rem; }
+    .w-12 { width: 3rem; }
+    .h-12 { height: 3rem; }
+    .w-14 { width: 3.5rem; }
+    .h-14 { height: 3.5rem; }
+    .w-20 { width: 5rem; }
+    .h-20 { height: 5rem; }
+    .w-24 { width: 6rem; }
+    .h-24 { height: 6rem; }
+    .w-28 { width: 7rem; }
+    .h-28 { height: 7rem; }
+    .w-32 { width: 8rem; }
+    .h-32 { height: 8rem; }
+    .w-44 { width: 11rem; }
+    .h-44 { height: 11rem; }
+    .h-56 { height: 14rem; }
+    .aspect-square { aspect-ratio: 1 / 1; }
+    .object-cover { object-fit: cover; }
+    .object-contain { object-fit: contain; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .m-auto { margin: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .ml-1 { margin-left: 0.25rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-7 { padding: 1.75rem; }
+    .p-8 { padding: 2rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .top-1 { top: 0.25rem; }
+    .right-1 { right: 0.25rem; }
+    .bottom-5 { bottom: 1.25rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .col-span-3 { grid-column: span 3 / span 3; }
+    .col-span-4 { grid-column: span 4 / span 4; }
+    .col-span-5 { grid-column: span 5 / span 5; }
+
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-\[28px\] { border-radius: 28px; }
+    .rounded-\[32px\] { border-radius: 32px; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-br-sm { border-bottom-right-radius: 0.25rem; }
+    .rounded-bl-sm { border-bottom-left-radius: 0.25rem; }
+
+    .border { border: 1px solid rgba(246, 201, 107, 0.22); }
+    .border-2 { border: 2px solid rgba(246, 201, 107, 0.5); }
+    .border-dashed { border-style: dashed; }
+    .border-l-2 { border-left-width: 2px; border-left-style: solid; }
+    .border-t { border-top: 1px solid rgba(246, 201, 107, 0.16); }
+    .border-b { border-bottom: 1px solid rgba(246, 201, 107, 0.16); }
+    .border-flame-gold { border-color: #F6C96B; }
+    .border-flame-gold\/20 { border-color: rgba(246, 201, 107, 0.2); }
+    .border-flame-gold\/25 { border-color: rgba(246, 201, 107, 0.25); }
+    .border-flame-gold\/30 { border-color: rgba(246, 201, 107, 0.3); }
+    .border-flame-gold\/35 { border-color: rgba(246, 201, 107, 0.35); }
+    .border-flame-gold\/40 { border-color: rgba(246, 201, 107, 0.4); }
+    .border-flame-gold\/45 { border-color: rgba(246, 201, 107, 0.45); }
+    .border-flame-gold\/50 { border-color: rgba(246, 201, 107, 0.5); }
+    .border-flame-gold\/60 { border-color: rgba(246, 201, 107, 0.6); }
+    .border-flame-gold\/80 { border-color: rgba(246, 201, 107, 0.8); }
+    .border-flame-primary { border-color: #E64A19; }
+    .border-amber-500\/10 { border-color: rgba(245, 158, 11, 0.1); }
+    .border-amber-500\/15 { border-color: rgba(245, 158, 11, 0.15); }
+    .border-amber-500\/20 { border-color: rgba(245, 158, 11, 0.2); }
+    .border-amber-500\/25 { border-color: rgba(245, 158, 11, 0.25); }
+    .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+    .border-white\/5 { border-color: rgba(255, 255, 255, 0.05); }
+    .border-transparent { border-color: transparent; }
+
+    .bg-black { background-color: #000000; }
+    .bg-black\/30 { background-color: rgba(0, 0, 0, 0.3); }
+    .bg-black\/60 { background-color: rgba(0, 0, 0, 0.6); }
+    .bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+    .bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+    .bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+    .bg-black\/85 { background-color: rgba(0, 0, 0, 0.85); }
+    .bg-flame-bg { background-color: #180D0A; }
+    .bg-flame-bg\/85 { background-color: rgba(24, 13, 10, 0.85); }
+    .bg-flame-bg\/90 { background-color: rgba(24, 13, 10, 0.9); }
+    .bg-flame-bg\/95 { background-color: rgba(24, 13, 10, 0.95); }
+    .bg-\[\#241410\] { background-color: #241410; }
+    .bg-\[\#2A1611\] { background-color: #2A1611; }
+    .bg-\[\#2B1813\] { background-color: #2B1813; }
+    .bg-\[\#2E1A14\] { background-color: #2E1A14; }
+    .bg-\[\#331912\] { background-color: #331912; }
+    .bg-flame-gold { background-color: #F6C96B; }
+    .bg-flame-gold\/10 { background-color: rgba(246, 201, 107, 0.1); }
+    .bg-flame-gold\/15 { background-color: rgba(246, 201, 107, 0.15); }
+    .bg-flame-gold\/20 { background-color: rgba(246, 201, 107, 0.2); }
+    .bg-flame-primary\/25 { background-color: rgba(230, 74, 25, 0.25); }
+    .bg-flame-primary\/30 { background-color: rgba(230, 74, 25, 0.3); }
+    .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+    .bg-gradient-to-b { background-image: linear-gradient(180deg, #2A1611 0%, #361B13 55%, #482012 100%); }
+    .bg-gradient-to-tr { background-image: linear-gradient(35deg, #B71C1C 0%, #E64A19 55%, #F6C96B 100%); }
+
+    .text-white { color: #FFFFFF; }
+    .text-amber-50 { color: #FFFBEB; }
+    .text-amber-100 { color: #FEF3C7; }
+    .text-amber-100\/85 { color: rgba(254, 243, 199, 0.85); }
+    .text-amber-100\/90 { color: rgba(254, 243, 199, 0.9); }
+    .text-amber-200 { color: #FDE68A; }
+    .text-amber-200\/40 { color: rgba(253, 230, 138, 0.4); }
+    .text-amber-200\/45 { color: rgba(253, 230, 138, 0.45); }
+    .text-amber-200\/50 { color: rgba(253, 230, 138, 0.5); }
+    .text-amber-200\/60 { color: rgba(253, 230, 138, 0.6); }
+    .text-amber-200\/65 { color: rgba(253, 230, 138, 0.65); }
+    .text-amber-200\/70 { color: rgba(253, 230, 138, 0.7); }
+    .text-amber-200\/75 { color: rgba(253, 230, 138, 0.75); }
+    .text-amber-200\/80 { color: rgba(253, 230, 138, 0.8); }
+    .text-amber-200\/95 { color: rgba(253, 230, 138, 0.95); }
+    .text-amber-50\/95 { color: rgba(255, 251, 235, 0.95); }
+    .text-flame-gold { color: #F6C96B; }
+    .text-flame-gold\/85 { color: rgba(246, 201, 107, 0.85); }
+    .text-flame-gold\/95 { color: rgba(246, 201, 107, 0.95); }
+    .text-flame-primary { color: #E64A19; }
+    .text-\[\#1A0E0A\] { color: #1A0E0A; }
+
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-base { font-size: 16px; }
+    .text-lg { font-size: 18px; }
+    .text-2xl { font-size: 24px; }
+    .text-3xl { font-size: 30px; }
+    .text-4xl { font-size: 36px; }
+    .text-5xl { font-size: 48px; }
+
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-black { font-weight: 800; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-\[0\.12em\] { letter-spacing: 0.12em; }
+    .tracking-\[0\.14em\] { letter-spacing: 0.14em; }
+    .tracking-\[0\.18em\] { letter-spacing: 0.18em; }
+    .tracking-\[0\.2em\] { letter-spacing: 0.2em; }
+    .tracking-\[0\.22em\] { letter-spacing: 0.22em; }
+    .tracking-\[0\.24em\] { letter-spacing: 0.24em; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .line-through { text-decoration: line-through; }
+
+    .opacity-70 { opacity: 0.7; }
+    .opacity-65 { opacity: 0.65; }
+    .opacity-85 { opacity: 0.85; }
+    .opacity-0 { opacity: 0; }
+    .group:hover .group-hover\:opacity-100 { opacity: 1; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .hover\:text-flame-gold:hover { color: #F6C96B; }
+    .hover\:text-red-400:hover { color: #F87171; }
+    .hover\:bg-white\/5:hover { background-color: rgba(255, 255, 255, 0.05); }
+    .hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.1); }
+    .hover\:bg-flame-gold\/20:hover { background-color: rgba(246, 201, 107, 0.2); }
+    .hover\:bg-flame-gold\/25:hover { background-color: rgba(246, 201, 107, 0.25); }
+    .transition { transition: all 0.2s ease; }
+    .transition-transform { transition: transform 1s ease; }
+    .duration-1000 { transition-duration: 1000ms; }
+    .drop-shadow { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5)); }
+    .shadow-2xl { box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6); }
+    .shadow-\[0_0_40px_rgba\(230\,74\,25\,0\.65\)\] { box-shadow: 0 0 40px rgba(230, 74, 25, 0.65); }
+    .shadow-\[0_0_80px_rgba\(246\,201\,107\,0\.45\)\] { box-shadow: 0 0 80px rgba(246, 201, 107, 0.45); }
+    .backdrop-blur-sm { backdrop-filter: blur(4px); }
+    .backdrop-blur-md { backdrop-filter: blur(12px); }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { background: transparent; border: 0; cursor: pointer; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #F6C96B; }
+    input::placeholder, textarea::placeholder { color: rgba(253, 230, 138, 0.42); }
+
+    .material-symbols-outlined {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      font-size: 13px;
+      font-weight: 700;
+      font-style: normal;
+      line-height: 1;
+      border-radius: 999px;
+      background: rgba(246, 201, 107, 0.14);
+      color: #F6C96B;
+      vertical-align: middle;
+    }
+    .icon-close::before { content: "×"; }
+    .icon-fire::before { content: "🔥"; }
+    .icon-download::before { content: "↓"; }
+    .icon-vol-off::before { content: "♪"; }
+    .icon-backup::before { content: "↑"; }
+    .icon-restore::before { content: "↺"; }
+    .icon-person::before { content: "★"; }
+    .icon-timer::before { content: "◷"; }
+    .icon-forum::before { content: "◈"; }
+    .icon-journal::before { content: "✎"; }
+    .icon-voice::before { content: "◆"; }
+    .icon-delete::before { content: "✕"; }
+    .icon-check-on::before { content: "●"; }
+    .icon-check-off::before { content: "○"; }
+    .icon-heart::before { content: "♥"; }
+
+    @media (min-width: 640px) {
+      .sm\:text-sm { font-size: 14px; }
+      .sm\:text-base { font-size: 16px; }
+      .sm\:text-lg { font-size: 18px; }
+      .sm\:text-4xl { font-size: 36px; }
+      .sm\:text-5xl { font-size: 48px; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-6 { grid-column: span 6 / span 6; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+
+    body {
+      background-color: #180D0A;
+      color: #FBF4E9;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .fire-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 60% at 50% 106%, rgba(255, 112, 36, 0.42), transparent 72%),
+        radial-gradient(ellipse 52% 42% at 18% 14%, rgba(255, 167, 38, 0.18), transparent 65%),
+        radial-gradient(ellipse 60% 48% at 84% 92%, rgba(216, 67, 21, 0.34), transparent 70%),
+        linear-gradient(180deg, #1B0E0B 0%, #26140F 56%, #341911 100%);
+      animation: hearthPulse 7s ease-in-out infinite alternate;
+    }
+    @keyframes hearthPulse {
+      0% { opacity: 0.92; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.02); }
+    }
+    .ember {
+      position: fixed;
+      bottom: -20px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle, #FFF8E1 0%, #F6C96B 45%, #E64A19 100%);
+      box-shadow: 0 0 8px rgba(246, 201, 107, 0.85), 0 0 18px rgba(230, 74, 25, 0.65);
+      animation: riseEmber linear infinite;
+    }
+    @keyframes riseEmber {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      15% { opacity: 0.92; }
+      80% { opacity: 0.7; }
+      100% { transform: translateY(-108vh) translateX(var(--drift, 24px)) scale(0.2); opacity: 0; }
+    }
+    @keyframes flowerSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .timer-flower-spin {
+      animation: flowerSpin 28s linear infinite;
+      transform-origin: 120px 120px;
+    }
+    .m3-surface {
+      background: rgba(38, 21, 17, 0.86);
+      border: 1px solid rgba(246, 201, 107, 0.18);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+    .m3-tonal {
+      background: rgba(50, 28, 22, 0.84);
+      border: 1px solid rgba(246, 201, 107, 0.15);
+      transition: all 0.2s ease;
+    }
+    .m3-tonal:hover {
+      border-color: rgba(246, 201, 107, 0.38);
+      background: rgba(62, 35, 27, 0.92);
+    }
+    .flame-cta {
+      background: linear-gradient(135deg, #C62828 0%, #EF5323 52%, #FFA000 100%);
+      box-shadow: 0 6px 20px rgba(239, 83, 35, 0.32);
+      transition: all 0.2s ease;
+    }
+    .flame-cta:hover {
+      filter: brightness(1.08);
+    }
+    .gold-cta {
+      background: linear-gradient(135deg, #F6C96B 0%, #E5A93C 100%);
+      color: #1A0E0A;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-flame-primary selection:text-white">
+  <div class="fire-backdrop"></div>
+  <div id="ember-layer" class="fixed inset-0 pointer-events-none z-[1]"></div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-[#2B1813] border border-flame-gold/45 text-xs font-semibold text-amber-50 shadow-2xl"></div>
+
+  <!-- Full-Screen Corps Rank-Up Promotion Ceremony Overlay -->
+  <div id="promo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="m3-surface w-full max-w-lg rounded-[32px] p-8 border-2 border-flame-gold/80 text-center space-y-5 shadow-[0_0_80px_rgba(246,201,107,0.45)] relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(246,201,107,0.24),transparent_72%)]"></div>
+      <div class="relative z-10 flex flex-col items-center space-y-4">
+        <div id="promo-avatar-wrap" class="w-28 h-28 rounded-full border-2 border-flame-gold p-1 bg-[#241410] shadow-2xl overflow-hidden flex items-center justify-center">
+          <span class="material-symbols-outlined icon-fire text-5xl text-flame-gold"></span>
+        </div>
+        <div class="px-4 py-1 rounded-full bg-flame-gold/20 border border-flame-gold/60 text-xs uppercase tracking-[0.24em] font-bold text-flame-gold">
+          Demon Slayer Corps Promotion
+        </div>
+        <h3 id="promo-rank-title" class="font-bold text-3xl sm:text-4xl tracking-wider text-flame-gold drop-shadow">MIZUNOE</h3>
+        <p id="promo-speech" class="text-sm sm:text-base text-amber-50 leading-relaxed"></p>
+        <div id="promo-stats" class="w-full text-xs font-mono text-amber-200/95 bg-flame-bg/95 rounded-2xl py-3 px-4 border border-flame-gold/35"></div>
+        <button onclick="closePromoModal()" class="w-full py-3.5 rounded-full flame-cta text-white text-xs sm:text-sm font-bold tracking-[0.14em] uppercase">
+          I Will Keep My Heart Ablaze!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20-Second Flame Breathing Courage Modal -->
+  <div id="courage-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="m3-surface w-full max-w-md rounded-[32px] p-7 border border-flame-gold/40 text-center space-y-5">
+      <div class="text-xs uppercase tracking-[0.22em] font-bold text-flame-gold">Flame Breathing • Bold Voice</div>
+      <div class="relative w-32 h-32 mx-auto flex items-center justify-center">
+        <div id="courage-orb" class="w-24 h-24 rounded-full bg-gradient-to-tr from-flame-crimson via-flame-primary to-flame-gold opacity-85 transition-transform duration-1000 shadow-[0_0_40px_rgba(230,74,25,0.65)]"></div>
+        <span id="courage-sec" class="absolute font-bold text-3xl text-white">20</span>
+      </div>
+      <div class="space-y-1.5">
+        <h3 id="courage-phase" class="font-bold text-lg text-flame-gold">Inhale Courage</h3>
+        <p id="courage-guidance" class="text-xs sm:text-sm text-amber-100/90 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button onclick="closeCourageModal()" class="px-4 py-2 rounded-full m3-tonal text-xs font-semibold text-amber-200/80">Cancel</button>
+        <button onclick="completeCourageEarly()" class="px-5 py-2 rounded-full gold-cta text-xs font-bold">I Am Ready (+20 Pts)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- All 11 Ranks Roadmap Modal -->
+  <div id="ranks-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-md p-4">
+    <div class="m3-surface w-full max-w-md rounded-[32px] p-6 border border-flame-gold/30 space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-black text-lg text-flame-gold">CORPS RANK LADDER</h3>
+          <p class="text-[11px] text-amber-200/70">True Hashira mastery requires relentless daily grit.</p>
+        </div>
+        <button onclick="closeRanksModal()" class="p-2 rounded-full hover:bg-white/10 text-amber-200">
+          <span class="material-symbols-outlined icon-close"></span>
+        </button>
+      </div>
+      <div id="ranks-list" class="space-y-2 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Material 3 Dialog Modal -->
+  <div id="m3-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="m3-surface w-full max-w-sm rounded-[28px] p-6 space-y-4">
+      <h3 id="modal-title" class="font-display font-bold text-lg text-flame-gold">Edit Value</h3>
+      <p id="modal-desc" class="text-xs text-amber-200/80"></p>
+      <input id="modal-input" type="text" class="w-full rounded-2xl bg-flame-bg border border-amber-500/30 px-4 py-3 text-sm text-white focus:outline-none focus:border-flame-gold" />
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeM3Modal()" class="px-4 py-2 rounded-full text-xs font-semibold text-amber-200/80 hover:bg-white/5">Cancel</button>
+        <button id="modal-confirm" class="px-5 py-2 rounded-full flame-cta text-white text-xs font-bold">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 py-3.5 space-y-3">
+    <header class="m3-surface rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div id="header-avatar" class="w-10 h-10 rounded-xl bg-[#331912] border border-flame-gold/45 flex items-center justify-center overflow-hidden shrink-0">
+          <svg viewBox="0 0 120 120" class="w-8 h-8">
+            <path d="M60 8 C66 24, 77 32, 73 45 C86 35, 102 38, 96 54 C108 55, 114 67, 100 74 C108 86, 95 98, 82 91 C82 104, 70 112, 60 102 C50 112, 38 104, 38 91 C25 98, 12 86, 20 74 C6 67, 12 55, 24 54 C18 38, 34 35, 47 45 C43 32, 54 24, 60 8 Z" fill="#2A130E" stroke="#F6C96B" stroke-width="3"/>
+            <path d="M60 22 C64 33, 71 39, 68 48 C77 42, 87 44, 83 55 C91 56, 95 64, 85 69 C91 77, 82 85, 73 80 C73 89, 65 94, 60 87 C55 94, 47 89, 47 80 C38 85, 29 77, 35 69 C25 64, 29 56, 37 55 C33 44, 43 42, 52 48 C49 39, 56 33, 60 22 Z" fill="#E64A19" opacity="0.72"/>
+            <circle cx="60" cy="63" r="14" fill="#180D0A" stroke="#F6C96B" stroke-width="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base tracking-wide text-flame-gold">Rengoku Focus</h1>
+            <button onclick="openRanksModal()" id="rank-badge-btn" class="text-xs font-semibold px-2.5 py-0.5 rounded-full border border-flame-gold/40 bg-flame-gold/10 text-flame-gold hover:bg-flame-gold/20">
+              <span id="rank-label">Mizunoto</span> • <span id="pts-label">0 Pts</span>
+            </button>
+            <button onclick="previewRankCelebration()" class="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-flame-gold/30 bg-flame-primary/20 text-flame-gold hover:bg-flame-primary/30" title="Preview Rank-Up Celebration">
+              Ceremony
+            </button>
+          </div>
+          <p class="text-xs text-amber-200/75">Academics • Kathak • Basketball • Bold Voice • Streak: <span id="streak-label" class="text-flame-gold font-semibold">0d</span></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="install-btn" onclick="triggerInstall()" class="hidden px-3 py-1.5 rounded-full bg-flame-gold/15 border border-flame-gold/40 text-flame-gold text-xs font-semibold hover:bg-flame-gold/25">
+          <span class="material-symbols-outlined icon-download text-sm mr-1"></span>Install
+        </button>
+        <button id="fire-audio-btn" onclick="toggleFireAudio()" class="px-3 py-1.5 rounded-full m3-tonal text-amber-100/85 text-xs font-medium flex items-center gap-1" title="Toggle Crackling Hearth Fire">
+          <span id="fire-audio-icon" class="material-symbols-outlined icon-vol-off text-sm text-flame-gold"></span>
+          <span id="fire-audio-label">Hearth Fire</span>
+        </button>
+        <button onclick="exportScroll()" class="p-2 rounded-full m3-tonal text-amber-100/85" title="Backup Progress">
+          <span class="material-symbols-outlined icon-backup text-sm"></span>
+        </button>
+        <label class="p-2 rounded-full m3-tonal text-amber-100/85 cursor-pointer" title="Restore Progress">
+          <span class="material-symbols-outlined icon-restore text-sm"></span>
+          <input type="file" accept=".json" onchange="importScroll(event)" class="hidden" />
+        </label>
+        <button onclick="openNameDialog()" class="px-3 py-1.5 rounded-full m3-tonal text-xs font-semibold text-amber-100 flex items-center gap-1">
+          <span class="material-symbols-outlined icon-person text-flame-gold text-sm"></span>
+          <span id="slayer-label">Young Urvi</span>
+        </button>
+        <div class="flex items-center gap-1 bg-black/30 p-1 rounded-full border border-flame-gold/20">
+          <button onclick="toggleView('dojo')" id="nav-dojo-btn" class="px-3 py-1 rounded-full flame-cta text-white text-xs font-semibold flex items-center gap-1">
+            <span class="material-symbols-outlined icon-timer text-sm"></span>
+            <span>Dojo</span>
+          </button>
+          <button onclick="toggleView('mentor')" id="nav-mentor-btn" class="px-3 py-1 rounded-full m3-tonal text-amber-100 text-xs font-medium flex items-center gap-1">
+            <span class="material-symbols-outlined icon-forum text-sm text-flame-gold"></span>
+            <span>Talk</span>
+          </button>
+          <button onclick="toggleView('journal')" id="nav-journal-btn" class="px-3 py-1 rounded-full m3-tonal text-amber-100 text-xs font-medium flex items-center gap-1">
+            <span class="material-symbols-outlined icon-journal text-sm text-flame-gold"></span>
+            <span>Journal</span>
+          </button>
+          <button onclick="toggleView('sanctuary')" id="nav-sanctuary-btn" class="px-3 py-1 rounded-full m3-tonal text-amber-100 text-xs font-medium flex items-center gap-1">
+            <span class="material-symbols-outlined icon-fire text-sm text-flame-primary"></span>
+            <span>Heart Ablaze</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- DOJO VIEW -->
+    <div id="view-dojo" class="space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+        <section class="lg:col-span-5 m3-surface rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span id="active-block-label" class="text-xs font-semibold text-flame-gold truncate max-w-[70%]">Block: Flame Training</span>
+              <span id="mode-badge" class="px-2.5 py-0.5 rounded-full border border-flame-gold/35 bg-flame-gold/10 text-flame-gold text-xs font-semibold">FOCUS</span>
+            </div>
+
+            <div class="grid grid-cols-5 gap-1.5">
+              <button onclick="setPreset('focus', 25)" class="py-1.5 rounded-xl m3-tonal text-xs font-semibold text-amber-100">25m</button>
+              <button onclick="setPreset('focus', 60)" class="py-1.5 rounded-xl m3-tonal text-xs font-semibold text-amber-100">1 Hr</button>
+              <button onclick="setPreset('focus', 120)" class="py-1.5 rounded-xl m3-tonal text-xs font-semibold text-amber-100">2 Hrs</button>
+              <button onclick="setPreset('short', 5)" class="py-1.5 rounded-xl m3-tonal text-xs font-medium text-amber-200/80">5m Brk</button>
+              <button onclick="setPreset('long', 15)" class="py-1.5 rounded-xl m3-tonal text-xs font-medium text-amber-200/80">15m Brk</button>
+            </div>
+          </div>
+
+          <!-- Timer Box with High-Contrast Spinning Four-Petalled Flower Behind Clock -->
+          <div class="relative flex-1 min-h-[180px] flex flex-col items-center justify-center py-5 px-4 text-center rounded-2xl border border-flame-gold/25 overflow-hidden" style="background: linear-gradient(180deg, rgba(42, 22, 17, 0.92) 0%, rgba(54, 27, 19, 0.92) 55%, rgba(72, 32, 18, 0.95) 100%);">
+            <svg viewBox="0 0 240 240" width="184" height="184" aria-hidden="true" class="pointer-events-none" style="position: absolute; top: 50%; left: 50%; width: 184px; height: 184px; margin-top: -92px; margin-left: -92px; z-index: 1;">
+              <g class="timer-flower-spin">
+                <g fill="#f59e0b" fill-opacity="0.28" stroke="#F6C96B" stroke-width="2.6">
+                  <ellipse cx="120" cy="64" rx="33" ry="48" transform="rotate(0 120 120)" />
+                  <ellipse cx="120" cy="64" rx="33" ry="48" transform="rotate(90 120 120)" />
+                  <ellipse cx="120" cy="64" rx="33" ry="48" transform="rotate(180 120 120)" />
+                  <ellipse cx="120" cy="64" rx="33" ry="48" transform="rotate(270 120 120)" />
+                </g>
+                <circle cx="120" cy="120" r="18" fill="#2A1611" stroke="#F6C96B" stroke-width="2.6" />
+                <circle cx="120" cy="120" r="7" fill="#F6C96B" />
+              </g>
+            </svg>
+            <div id="clock-display" class="relative z-10 font-bold text-4xl sm:text-5xl tracking-wide text-amber-50 drop-shadow">25:00</div>
+            <p class="relative z-10 text-xs text-flame-gold/90 mt-1">1 Pt / focus min • Rengoku stands with you</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2">
+              <button id="start-btn" onclick="toggleTimer()" class="flex-1 py-2.5 rounded-full flame-cta text-white font-semibold text-xs sm:text-sm">
+                Ignite Focus
+              </button>
+              <button onclick="resetTimer()" class="px-3.5 py-2.5 rounded-full m3-tonal text-xs font-semibold text-amber-100">
+                Reset
+              </button>
+              <button onclick="openCustomTimeDialog()" class="px-3.5 py-2.5 rounded-full m3-tonal text-xs font-semibold text-flame-gold">
+                Custom
+              </button>
+            </div>
+            <div class="p-3 rounded-xl bg-flame-bg/90 border border-flame-gold/25 flex items-center gap-3">
+              <div id="dojo-rengoku-thumb" class="w-14 h-14 rounded-xl bg-[#2E1A14] border border-flame-gold/35 overflow-hidden shrink-0 flex items-center justify-center">
+                <span class="material-symbols-outlined icon-fire text-2xl text-flame-gold"></span>
+              </div>
+              <div class="flex-1 min-w-0 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-flame-gold">Kyojuro Rengoku</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="toggleView('mentor')" class="text-xs font-semibold text-flame-primary hover:underline">Talk →</button>
+                    <button onclick="nextRengokuLine()" class="text-xs font-medium text-flame-gold/85 hover:text-flame-gold">Next →</button>
+                  </div>
+                </div>
+                <p id="rengoku-line" class="text-xs sm:text-sm leading-snug text-amber-50/95">
+                  "Umai! And keep going! Set your heart ablaze, dry your eyes, and look ahead!"
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lg:col-span-7 space-y-3">
+          <div class="m3-surface rounded-2xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-semibold text-sm text-flame-gold">Weekly Timetable</h2>
+              <div id="day-pills" class="flex flex-wrap gap-1"></div>
+            </div>
+
+            <form onsubmit="addSlot(event)" class="grid grid-cols-12 gap-2">
+              <input id="slot-time" type="text" required placeholder="06:00 AM" class="col-span-3 rounded-xl bg-flame-bg/90 border border-flame-gold/20 px-3 py-1.5 text-xs sm:text-sm text-white placeholder:text-amber-200/40 focus:outline-none focus:border-flame-gold" />
+              <input id="slot-title" type="text" required placeholder="Kathak / Study / Basketball" class="col-span-5 rounded-xl bg-flame-bg/90 border border-flame-gold/20 px-3 py-1.5 text-xs sm:text-sm text-white placeholder:text-amber-200/40 focus:outline-none focus:border-flame-gold" />
+              <input id="slot-mins" type="number" min="5" max="240" value="60" required class="col-span-2 rounded-xl bg-flame-bg/90 border border-flame-gold/20 px-2 py-1.5 text-xs sm:text-sm text-white text-center focus:outline-none focus:border-flame-gold" />
+              <button type="submit" class="col-span-2 rounded-xl flame-cta text-white text-xs sm:text-sm font-semibold">Add</button>
+            </form>
+
+            <div id="slots-list" class="space-y-1.5 max-h-28 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="m3-surface rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="font-semibold text-sm text-flame-gold">Today's Goals &amp; Workouts (+15 Pts each)</h2>
+              <span id="tasks-counter" class="text-xs text-amber-200/70">0 / 0 Done</span>
+            </div>
+            <form onsubmit="addTask(event)" class="flex gap-2">
+              <input id="task-input" type="text" required placeholder="Add study, Kathak, basketball workout, or honest promise..." class="flex-1 rounded-xl bg-flame-bg/90 border border-flame-gold/20 px-3.5 py-1.5 text-xs sm:text-sm text-white placeholder:text-amber-200/40 focus:outline-none focus:border-flame-gold" />
+              <button type="submit" class="px-4 py-1.5 rounded-xl gold-cta text-xs sm:text-sm font-semibold">Add</button>
+            </form>
+            <div id="tasks-list" class="space-y-1.5 max-h-28 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="m3-surface rounded-2xl px-4 py-3 border border-flame-gold/30 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex-1 min-w-[180px]">
+              <div class="text-xs sm:text-sm font-semibold text-flame-gold flex items-center gap-1.5">
+                <span class="material-symbols-outlined icon-voice text-sm"></span>
+                <span>Speak Up Boldly (+20 Pts)</span>
+              </div>
+              <p class="text-xs text-amber-200/75">Take a 20s breath or log every time you speak up with confidence.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="startCourageRitual()" class="px-3 py-1.5 rounded-full m3-tonal text-flame-gold text-xs sm:text-sm font-medium">
+                20s Breath
+              </button>
+              <button onclick="logConfidenceRep()" class="px-3.5 py-1.5 rounded-full gold-cta text-xs sm:text-sm font-semibold">
+                I Spoke Up! (<span id="voice-count">0</span>)
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- OFFLINE TALK WITH RENGOKU VIEW -->
+    <div id="view-mentor" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <section class="lg:col-span-4 m3-surface rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-flame-gold uppercase tracking-wider">Flame Hashira • Offline</span>
+              <label class="px-2.5 py-1 rounded-full m3-tonal text-xs font-medium text-flame-gold cursor-pointer">
+                + Upload Photo
+                <input type="file" accept="image/*" multiple onchange="handleRengokuImageUpload(event)" class="hidden" />
+              </label>
+            </div>
+            <div id="mentor-hero-photo" class="w-full h-56 rounded-2xl bg-[#2A1611] border border-flame-gold/30 overflow-hidden flex flex-col items-center justify-center text-center p-4">
+              <span class="material-symbols-outlined icon-fire text-4xl text-flame-gold mb-2"></span>
+              <p class="text-xs text-amber-200/80">Upload your favorite Kyojuro Rengoku images to display him here and across your Dojo!</p>
+            </div>
+            <div id="rengoku-gallery-strip" class="flex gap-2 overflow-x-auto pb-1"></div>
+          </div>
+          <div class="p-3 rounded-xl bg-flame-bg/90 border border-flame-gold/20 space-y-1">
+            <div class="text-xs font-semibold text-flame-gold">Rengoku's Creed</div>
+            <p class="text-xs text-amber-100/85 leading-relaxed">
+              100% offline. Speak truthfully to Kyojuro—whether you feel lazy, skipped a workout, doubted your righteousness, or stood tall today.
+            </p>
+          </div>
+        </section>
+
+        <section class="lg:col-span-8 m3-surface rounded-2xl p-4 flex flex-col justify-between gap-3 min-h-[470px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-flame-gold/15">
+            <div>
+              <h2 class="font-bold text-sm text-flame-gold">Speak Directly With Kyojuro Rengoku</h2>
+              <p class="text-xs text-amber-200/70">No robotic replies—pure Flame Hashira conviction, offline anytime.</p>
+            </div>
+            <button onclick="clearMentorChat()" class="px-3 py-1 rounded-full m3-tonal text-xs text-amber-200/80">Reset Chat</button>
+          </div>
+
+          <div id="mentor-messages" class="flex-1 space-y-3 overflow-y-auto max-h-[300px] pr-1"></div>
+
+          <div class="space-y-2 pt-2 border-t border-flame-gold/15">
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="quickTalk('I feel lazy right now and do not want to work.')" class="px-2.5 py-1 rounded-full m3-tonal text-xs text-amber-100">I feel lazy</button>
+              <button onclick="quickTalk('Push me to stay consistent with my workout, Kathak, and basketball!')" class="px-2.5 py-1 rounded-full m3-tonal text-xs text-amber-100">Workout &amp; sports</button>
+              <button onclick="quickTalk('Help me stay honest and walk the righteous path even when it is hard.')" class="px-2.5 py-1 rounded-full m3-tonal text-xs text-amber-100">Righteousness &amp; honesty</button>
+              <button onclick="quickTalk('I was hesitant to speak up today.')" class="px-2.5 py-1 rounded-full m3-tonal text-xs text-amber-100">Hesitated to speak</button>
+            </div>
+            <form onsubmit="sendMentorMessage(event)" class="flex gap-2">
+              <input id="mentor-input" type="text" required placeholder="Tell Kyojuro the truth, Young Urvi..." class="flex-1 rounded-xl bg-flame-bg/90 border border-flame-gold/25 px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-amber-200/40 focus:outline-none focus:border-flame-gold" />
+              <button type="submit" class="px-5 py-2 rounded-xl flame-cta text-white text-xs sm:text-sm font-semibold">Speak</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- THIRD WINDOW: EVERYDAY FLAME JOURNAL -->
+    <div id="view-journal" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <section class="lg:col-span-5 m3-surface rounded-[28px] p-6 border border-flame-gold/30 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-flame-gold">Daily Corps Chronicle</span>
+              <h2 class="font-display font-bold text-lg tracking-[0.12em] text-amber-50 mt-0.5">EVERYDAY FLAME JOURNAL</h2>
+            </div>
+            <button onclick="toggleView('dojo')" class="px-3.5 py-1.5 rounded-full m3-tonal text-xs font-semibold text-amber-200">Back to Dojo</button>
+          </div>
+          <p class="text-xs text-amber-200/75 leading-relaxed">
+            Record your daily wins, honest struggles, Kathak breakthroughs, Basketball hustle, or moments you spoke up with courage (+15 Pts per entry).
+          </p>
+          <form onsubmit="saveReflection(event)" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="journal-tag" class="rounded-xl bg-flame-bg/90 border border-flame-gold/25 px-3 py-2.5 text-xs text-amber-100 focus:outline-none focus:border-flame-gold">
+                <option value="Academics">Academics</option>
+                <option value="Kathak">Kathak</option>
+                <option value="Basketball">Basketball</option>
+                <option value="Bold Voice">Bold Voice</option>
+                <option value="Mindset">Mindset &amp; Grit</option>
+              </select>
+              <select id="journal-mood" class="rounded-xl bg-flame-bg/90 border border-flame-gold/25 px-3 py-2.5 text-xs text-amber-100 focus:outline-none focus:border-flame-gold">
+                <option value="Heart Ablaze">Heart Ablaze</option>
+                <option value="Proud & Steady">Proud &amp; Steady</option>
+                <option value="Pushing Through">Pushing Through</option>
+                <option value="Need Encouragement">Need Encouragement</option>
+              </select>
+            </div>
+            <textarea id="reflection-input" rows="5" required placeholder="Write freely, Young Urvi... What did you conquer today, or what is on your heart?" class="w-full rounded-2xl bg-flame-bg/90 border border-flame-gold/25 p-3.5 text-xs text-white placeholder:text-amber-200/35 focus:outline-none focus:border-flame-gold leading-relaxed"></textarea>
+            <button type="submit" class="w-full py-3 rounded-full flame-cta text-white text-xs font-bold uppercase tracking-[0.14em]">
+              Seal Today's Journal Scroll (+15 Pts)
+            </button>
+          </form>
+        </section>
+
+        <section class="lg:col-span-7 m3-surface rounded-[28px] p-6 border border-flame-gold/20 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm tracking-[0.14em] text-flame-gold">YOUR JOURNEY SCROLLS (<span id="journal-count">0</span>)</h3>
+            <span class="text-[11px] text-amber-200/60">Every entry fuels your Flame</span>
+          </div>
+          <div id="journal-entries-list" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- SANCTUARY VIEW -->
+    <div id="view-sanctuary" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <section class="lg:col-span-6 m3-surface rounded-[28px] p-6 border border-flame-gold/35 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display font-bold text-base sm:text-lg tracking-[0.14em] text-flame-gold">SET YOUR HEART ABLAZE</h2>
+            <button onclick="toggleView('dojo')" class="px-3.5 py-1.5 rounded-full m3-tonal text-xs font-semibold text-amber-200">Back</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-flame-bg/90 border-l-2 border-flame-primary flex items-start gap-3.5">
+            <label class="group relative w-20 h-20 rounded-2xl bg-[#2A1611] border border-flame-gold/40 overflow-hidden shrink-0 cursor-pointer flex flex-col items-center justify-center text-center" title="Upload Kyojuro Rengoku Photo">
+              <div id="kyojuro-speech-portrait" class="w-full h-full flex flex-col items-center justify-center">
+                <span class="material-symbols-outlined icon-fire text-2xl text-flame-gold"></span>
+                <span class="text-[9px] text-amber-200/75 mt-0.5 px-1">Upload Kyojuro</span>
+              </div>
+              <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-[10px] font-semibold text-flame-gold">
+                Change
+              </div>
+              <input type="file" accept="image/*" onchange="handlePortraitUpload(event, 'kyojuro')" class="hidden" />
+            </label>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="text-[10px] font-bold tracking-[0.18em] text-flame-gold uppercase">Kyojuro Rengoku's Words</div>
+              <p class="font-serif italic text-base sm:text-lg leading-relaxed text-amber-50">
+                "If you are feeling disheartened and that you are somehow not enough, set your heart ablaze, dry your eyes, and look ahead."
+              </p>
+              <p class="text-xs text-amber-200/75 leading-relaxed">
+                <strong class="text-flame-gold" id="speech-name-1">Young Urvi</strong>! Whether you are perfecting your Kathak footwork, sprinting on the basketball court, or mastering your academics—never lower your head and never hold back your voice!
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-flame-bg/90 border-l-2 border-flame-gold flex items-start gap-3.5">
+            <label class="group relative w-20 h-20 rounded-2xl bg-[#2A1611] border border-flame-gold/40 overflow-hidden shrink-0 cursor-pointer flex flex-col items-center justify-center text-center" title="Upload Ruka Rengoku Photo">
+              <div id="ruka-speech-portrait" class="w-full h-full flex flex-col items-center justify-center">
+                <span class="material-symbols-outlined icon-heart text-2xl text-flame-gold"></span>
+                <span class="text-[9px] text-amber-200/75 mt-0.5 px-1">Upload Ruka</span>
+              </div>
+              <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-[10px] font-semibold text-flame-gold">
+                Change
+              </div>
+              <input type="file" accept="image/*" onchange="handlePortraitUpload(event, 'ruka')" class="hidden" />
+            </label>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="text-[10px] font-bold tracking-[0.18em] text-flame-gold uppercase">Ruka Rengoku's Teaching</div>
+              <p class="font-serif italic text-base sm:text-lg leading-relaxed text-amber-50">
+                "Do you know why you were born more stronger than others? It is to protect the people who are weaker than you."
+              </p>
+              <p class="text-xs text-amber-200/75 leading-relaxed">
+                Your strength in discipline, art, sport, and courage is a gift, <strong class="text-flame-gold" id="speech-name-2">Young Urvi</strong>. Let your confidence shine when you speak!
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-flame-bg/90 border border-flame-gold/25 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold tracking-[0.18em] text-flame-gold uppercase">My Personal "Why I Fight" Vow</span>
+              <button onclick="editWhyIFight()" class="text-[11px] font-semibold text-flame-gold/85 hover:underline">Edit Vow</button>
+            </div>
+            <p id="why-i-fight-text" class="text-sm text-amber-100/90 leading-relaxed"></p>
+          </div>
+        </section>
+
+        <section class="lg:col-span-6 m3-surface rounded-[28px] p-6 border border-flame-gold/25 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-sm sm:text-base tracking-[0.14em] text-flame-gold">15-VIDEO MOTIVATION VAULT</h2>
+              <p class="text-[11px] text-amber-200/65">Saved offline in your browser (<span id="video-count">0</span> / 15 slots)</p>
+            </div>
+            <label class="px-4 py-2 rounded-full flame-cta text-white text-xs font-bold cursor-pointer">
+              + Upload Videos
+              <input type="file" accept="video/*" multiple onchange="handleVideoUpload(event)" class="hidden" />
+            </label>
+          </div>
+
+          <div id="video-player-wrap" class="hidden rounded-2xl overflow-hidden bg-black border border-flame-gold/30">
+            <video id="vault-player" controls loop playsinline class="w-full max-h-60 object-contain"></video>
+            <div class="px-3.5 py-2 bg-flame-bg flex items-center justify-between text-xs">
+              <span id="now-playing-title" class="font-semibold text-flame-gold truncate"></span>
+              <span class="text-[10px] text-amber-200/60">Looping Offline</span>
+            </div>
+          </div>
+
+          <div id="video-playlist" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Day index helper: Sun=0..Sat=6 so weekly timetable aligns with local calendar days.
+    const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const TODAY_DAY = DAYS[new Date().getDay()];
+    const RANKS = [
+      { name: 'Mizunoto', pts: 0 },
+      { name: 'Mizunoe', pts: 2500 },
+      { name: 'Kanoto', pts: 6500 },
+      { name: 'Kanoe', pts: 13000 },
+      { name: 'Tsuchinoto', pts: 22000 },
+      { name: 'Tsuchinoe', pts: 35000 },
+      { name: 'Hinoto', pts: 52000 },
+      { name: 'Hinoe', pts: 75000 },
+      { name: 'Kinoto', pts: 105000 },
+      { name: 'Kinoe', pts: 145000 },
+      { name: 'Flame Hashira', pts: 200000 }
+    ];
+
+    const DEFAULT_SLOTS = [
+      { id: 101, day: TODAY_DAY, time: '06:30 AM', title: 'Kathak Footwork & Chakkar Riyaz', mins: 60 },
+      { id: 102, day: TODAY_DAY, time: '09:00 AM', title: 'Deep Academics Study Block', mins: 120 },
+      { id: 103, day: TODAY_DAY, time: '05:00 PM', title: 'Basketball Court Drills & Stamina', mins: 60 },
+      { id: 104, day: TODAY_DAY, time: '08:00 PM', title: 'Revision & Loud Speaking Practice', mins: 25 }
+    ];
+
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+    // Formats a Date (or YYYY-MM-DD string) as local YYYY-MM-DD without UTC shift bugs.
+    function formatLocalYMD(input = new Date()) {
+      let d;
+      if (typeof input === 'string') {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.trim());
+        if (match) {
+          d = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+        } else {
+          d = new Date(input);
+        }
+      } else {
+        d = new Date(input.getTime());
+      }
+      if (Number.isNaN(d.getTime())) return '';
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    // Converts a local YYYY-MM-DD date string into UTC midnight milliseconds so calendar
+    // day differences are exact integers and immune to Daylight Saving Time transitions.
+    function parseYMDToMidnightUTC(ymd) {
+      if (!ymd || typeof ymd !== 'string') return null;
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd.trim());
+      if (!match) return null;
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      const day = Number(match[3]);
+      if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+      const utcMs = Date.UTC(year, month - 1, day);
+      const check = new Date(utcMs);
+      if (
+        check.getUTCFullYear() !== year ||
+        check.getUTCMonth() !== month - 1 ||
+        check.getUTCDate() !== day
+      ) {
+        return null;
+      }
+      return utcMs;
+    }
+
+    // Returns exact calendar day difference (todayMidnight - lastMidnight).
+    function getCalendarDayDiff(lastDateStr, todayDateStr = formatLocalYMD(new Date())) {
+      const todayMs = parseYMDToMidnightUTC(todayDateStr);
+      const lastMs = parseYMDToMidnightUTC(lastDateStr);
+      if (todayMs === null || lastMs === null) return null;
+      return Math.round((todayMs - lastMs) / MS_PER_DAY);
+    }
+
+    // Normalizes and verifies streak state against accurate local calendar dates.
+    function evaluateStreakState(streakVal, lastDateVal, todayDateStr = formatLocalYMD(new Date())) {
+      const cleanStreak = Number.isFinite(Number(streakVal)) && Number(streakVal) >= 0
+        ? Math.floor(Number(streakVal))
+        : 0;
+      const normalizedLast = typeof lastDateVal === 'string' && parseYMDToMidnightUTC(lastDateVal) !== null
+        ? lastDateVal.trim()
+        : '';
+
+      if (!normalizedLast) {
+        return { streak: 0, lastActiveDate: '' };
+      }
+
+      const diff = getCalendarDayDiff(normalizedLast, todayDateStr);
+      if (diff === null) {
+        return { streak: 0, lastActiveDate: '' };
+      }
+      if (diff === 0) {
+        return { streak: Math.max(1, cleanStreak), lastActiveDate: normalizedLast };
+      }
+      if (diff === 1) {
+        // Eligible to continue on todayDateStr; keep intact until an activity is recorded today.
+        return { streak: Math.max(1, cleanStreak), lastActiveDate: normalizedLast };
+      }
+      if (diff > 1) {
+        // Missed one or more calendar days -> reset streak cleanly.
+        return { streak: 0, lastActiveDate: normalizedLast };
+      }
+      // diff < 0: lastActiveDate is in the future relative to current clock (clock skew).
+      // Do not increment or corrupt streak; clamp/preserve safely without breaking.
+      return { streak: cleanStreak, lastActiveDate: normalizedLast };
+    }
+
+    function loadSavedDurations() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('rf_durations') || '{}');
+        return {
+          focus: Number.isFinite(Number(parsed.focus)) && Number(parsed.focus) >= 1 && Number(parsed.focus) <= 240 ? Number(parsed.focus) : 25,
+          short: Number.isFinite(Number(parsed.short)) && Number(parsed.short) >= 1 && Number(parsed.short) <= 240 ? Number(parsed.short) : 5,
+          long: Number.isFinite(Number(parsed.long)) && Number(parsed.long) >= 1 && Number(parsed.long) <= 240 ? Number(parsed.long) : 15
+        };
+      } catch (e) {
+        return { focus: 25, short: 5, long: 15 };
+      }
+    }
+
+    const initialDurations = loadSavedDurations();
+    const initialStreakEval = evaluateStreakState(
+      localStorage.getItem('rf_streak'),
+      localStorage.getItem('rf_last_date')
+    );
+
+    const app = {
+      name: localStorage.getItem('rf_name') || 'Urvi',
+      mode: 'focus',
+      durations: initialDurations,
+      remaining: initialDurations.focus * 60,
+      endTime: null,
+      running: false,
+      timerId: null,
+      mins: Number(localStorage.getItem('rf_mins') || 0),
+      doneTasks: Number(localStorage.getItem('rf_done') || 0),
+      voices: Number(localStorage.getItem('rf_voices') || 0),
+      reflections: Number(localStorage.getItem('rf_reflections') || 0),
+      whyIFight: localStorage.getItem('rf_vow') || 'To master my academics, dance Kathak with grace, play basketball with fearless grit, and speak my truth with unshakable confidence.',
+      lastReflection: localStorage.getItem('rf_last_reflection') || '',
+      journalEntries: JSON.parse(localStorage.getItem('rf_journal_entries') || '[]'),
+      streak: initialStreakEval.streak,
+      lastActiveDate: initialStreakEval.lastActiveDate,
+      selectedDay: TODAY_DAY,
+      activeBlock: 'Flame Training',
+      tasks: JSON.parse(localStorage.getItem('rf_tasks')) || [
+        { id: 1, title: 'Kathak Practice', done: false },
+        { id: 2, title: 'Basketball Drills', done: false },
+        { id: 3, title: 'Academics Study', done: false },
+        { id: 4, title: 'Speak Up With Confidence', done: false }
+      ],
+      slots: JSON.parse(localStorage.getItem('rf_slots')) || DEFAULT_SLOTS,
+      lineIdx: 0,
+      midAlerted: false,
+      courageTimer: null,
+      videos: [],
+      activeVideoId: null,
+      activeVideoUrl: null,
+      rengokuImages: [],
+      activeImageIdx: Number(localStorage.getItem('rf_active_img_idx') || 0),
+      portraits: { kyojuro: null, ruka: null },
+      fireAudioOn: false,
+      fireAudioCtx: null,
+      fireGainNode: null,
+      crackleTimer: null,
+      chatHistory: JSON.parse(localStorage.getItem('rf_chat_history') || '[]')
+    };
+
+    const young = () => `Young ${app.name}`;
+    let deferredPrompt = null;
+
+    function getQuotes() {
+      return [
+        `"Umai! And keep going! Set your heart ablaze, dry your eyes, and look ahead, ${young()}!"`,
+        `"Laziness is rust on a good blade, ${young()}! Stand up straight, breathe deep, and attack your duty with joy!"`,
+        `"Walk the righteous path even when no one is watching, ${young()}! Truth and honesty make your spirit unbreakable!"`,
+        `"Do not skip your workout, Kathak, or basketball today, ${young()}! Strength is forged one honest sweat-soaked session at a time!"`,
+        `"My vow: ${app.whyIFight}" — Speak loud, stand tall, and keep your heart ablaze, ${young()}!`
+      ];
+    }
+
+    function nextRengokuLine() {
+      const q = getQuotes();
+      app.lineIdx = (app.lineIdx + 1) % q.length;
+      document.getElementById('rengoku-line').textContent = q[app.lineIdx];
+    }
+
+    function syncNames() {
+      document.getElementById('slayer-label').textContent = young();
+      const s1 = document.getElementById('speech-name-1');
+      const s2 = document.getElementById('speech-name-2');
+      if (s1) s1.textContent = young();
+      if (s2) s2.textContent = young();
+      const vowEl = document.getElementById('why-i-fight-text');
+      if (vowEl) vowEl.textContent = `"${app.whyIFight}"`;
+      const refInput = document.getElementById('reflection-input');
+      if (refInput && !refInput.placeholder.includes(young())) {
+        refInput.placeholder = `Write freely, ${young()}... What did you conquer today, or what is on your heart?`;
+      }
+      document.getElementById('rengoku-line').textContent = getQuotes()[app.lineIdx % getQuotes().length];
+    }
+
+    function openNameDialog() {
+      openM3Modal('Slayer Name', 'Enter your name so Kyojuro Rengoku can address you directly:', app.name, (val) => {
+        const clean = val.trim();
+        if (clean) {
+          app.name = clean;
+          localStorage.setItem('rf_name', clean);
+          syncNames();
+          renderMentorChat();
+          toast(`Welcome to the Corps, ${young()}!`);
+        }
+      });
+    }
+
+    function editWhyIFight() {
+      openM3Modal('My Personal "Why I Fight" Vow', 'Write your deepest reason for working hard and speaking boldly:', app.whyIFight, (val) => {
+        const clean = val.trim();
+        if (clean) {
+          app.whyIFight = clean;
+          localStorage.setItem('rf_vow', clean);
+          syncNames();
+          toast('Your personal vow has been sealed!');
+        }
+      });
+    }
+
+    let modalCallback = null;
+    function openM3Modal(title, desc, defaultValue, onSave) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      const input = document.getElementById('modal-input');
+      input.value = defaultValue;
+      modalCallback = onSave;
+      const modal = document.getElementById('m3-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeM3Modal() {
+      const modal = document.getElementById('m3-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalCallback = null;
+    }
+
+    document.getElementById('modal-confirm').addEventListener('click', () => {
+      const val = document.getElementById('modal-input').value;
+      if (modalCallback) modalCallback(val);
+      closeM3Modal();
+    });
+
+    document.getElementById('modal-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('modal-confirm').click();
+      }
+    });
+
+    function toggleView(viewName) {
+      const views = ['dojo', 'mentor', 'journal', 'sanctuary'];
+      views.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+      const map = {
+        dojo: 'nav-dojo-btn',
+        mentor: 'nav-mentor-btn',
+        journal: 'nav-journal-btn',
+        sanctuary: 'nav-sanctuary-btn'
+      };
+      Object.entries(map).forEach(([key, btnId]) => {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        const isActive = key === viewName;
+        btn.className = isActive
+          ? 'px-3 py-1 rounded-full flame-cta text-white text-xs font-semibold flex items-center gap-1'
+          : 'px-3 py-1 rounded-full m3-tonal text-amber-100 text-xs font-medium flex items-center gap-1';
+      });
+      if (viewName === 'journal') renderJournalEntries();
+      if (viewName === 'mentor') renderMentorChat();
+    }
+
+    // Verifies streak against accurate local calendar day differences without UTC offset drift.
+    function verifyDailyStreak() {
+      const today = formatLocalYMD(new Date());
+      const evaluated = evaluateStreakState(app.streak, app.lastActiveDate, today);
+      app.streak = evaluated.streak;
+      app.lastActiveDate = evaluated.lastActiveDate;
+      localStorage.setItem('rf_streak', String(app.streak));
+      if (app.lastActiveDate) {
+        localStorage.setItem('rf_last_date', app.lastActiveDate);
+      } else {
+        localStorage.removeItem('rf_last_date');
+      }
+      const el = document.getElementById('streak-label');
+      if (el) el.textContent = `${app.streak}d`;
+    }
+
+    // Increments streak only on consecutive calendar days (diff === 1), stays intact on
+    // same day (diff === 0), starts at 1 on first activity or after missed days (diff > 1),
+    // and never breaks on future clock skew (diff < 0).
+    function recordDailyFlame() {
+      const today = formatLocalYMD(new Date());
+      const evaluated = evaluateStreakState(app.streak, app.lastActiveDate, today);
+      const diff = evaluated.lastActiveDate ? getCalendarDayDiff(evaluated.lastActiveDate, today) : null;
+
+      if (diff === 0) {
+        app.streak = Math.max(1, evaluated.streak);
+      } else if (diff === 1) {
+        app.streak = Math.max(1, evaluated.streak) + 1;
+        app.lastActiveDate = today;
+      } else if (diff !== null && diff < 0) {
+        app.streak = evaluated.streak;
+      } else {
+        app.streak = 1;
+        app.lastActiveDate = today;
+      }
+
+      localStorage.setItem('rf_streak', String(app.streak));
+      if (app.lastActiveDate) {
+        localStorage.setItem('rf_last_date', app.lastActiveDate);
+      }
+      const el = document.getElementById('streak-label');
+      if (el) el.textContent = `${app.streak}d`;
+    }
+
+    function computePoints() {
+      return app.mins + (app.doneTasks * 15) + (app.voices * 20) + (app.reflections * 15) + (app.streak * 25);
+    }
+
+    function getRankIndex(pts) {
+      let idx = 0;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (pts >= RANKS[i].pts) idx = i;
+      }
+      return idx;
+    }
+
+    function updateRankUI() {
+      const pts = computePoints();
+      const idx = getRankIndex(pts);
+      const rankObj = RANKS[idx];
+      document.getElementById('rank-label').textContent = rankObj.name;
+      document.getElementById('pts-label').textContent = `${pts.toLocaleString()} Pts`;
+      document.getElementById('voice-count').textContent = String(app.voices);
+      const streakEl = document.getElementById('streak-label');
+      if (streakEl) streakEl.textContent = `${app.streak}d`;
+
+      const savedIdx = Number(localStorage.getItem('rf_rank_idx') || 0);
+      if (idx > savedIdx) {
+        localStorage.setItem('rf_rank_idx', String(idx));
+        openPromoModal(rankObj, pts);
+      } else if (idx < savedIdx) {
+        localStorage.setItem('rf_rank_idx', String(idx));
+      }
+    }
+
+    function openPromoModal(rankObj, pts) {
+      const modal = document.getElementById('promo-modal');
+      const avatarWrap = document.getElementById('promo-avatar-wrap');
+      const activeImg = app.rengokuImages[app.activeImageIdx];
+      if (avatarWrap) {
+        avatarWrap.innerHTML = activeImg
+          ? `<img src="${activeImg.url}" alt="Rengoku" class="w-full h-full rounded-full object-cover" />`
+          : `<span class="material-symbols-outlined icon-fire text-5xl text-flame-gold"></span>`;
+      }
+      document.getElementById('promo-rank-title').textContent = rankObj.name.toUpperCase();
+      document.getElementById('promo-speech').textContent = `"Magnificent! You have earned the rank of ${rankObj.name}, ${young()}! Your refusal to yield to laziness, your honesty, and your relentless sweat have forged an unbreakable spirit. Keep your heart ablaze!"`;
+      document.getElementById('promo-stats').textContent = `Honor: ${pts.toLocaleString()} Pts • ${app.mins} Focus Mins • ${app.doneTasks} Goals • ${app.streak}d Streak`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      playPromotionFanfare();
+    }
+
+    function previewRankCelebration() {
+      const pts = computePoints();
+      const idx = getRankIndex(pts);
+      const nextRank = RANKS[Math.min(RANKS.length - 1, idx + 1)];
+      openPromoModal(nextRank, Math.max(pts, nextRank.pts));
+    }
+
+    function closePromoModal() {
+      const modal = document.getElementById('promo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeRanksModal() {
+      const modal = document.getElementById('ranks-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderClock() {
+      const mins = Math.floor(app.remaining / 60);
+      const secs = app.remaining % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('clock-display').textContent = formatted;
+      document.title = app.running ? `${formatted} • ${app.activeBlock}` : 'Rengoku Focus';
+    }
+
+    function setPreset(mode, mins) {
+      pauseTimer();
+      app.mode = mode;
+      app.durations[mode] = mins;
+      localStorage.setItem('rf_durations', JSON.stringify(app.durations));
+      app.remaining = mins * 60;
+      app.midAlerted = false;
+      const badges = { focus: 'FOCUS', short: 'SHORT BREAK', long: 'LONG BREAK' };
+      document.getElementById('mode-badge').textContent = badges[mode] || 'FOCUS';
+      renderClock();
+    }
+
+    function openCustomTimeDialog() {
+      openM3Modal('Custom Timer Minutes', 'Enter duration in minutes (1 to 240):', String(app.durations[app.mode] || 25), (val) => {
+        const num = parseInt(val, 10);
+        if (!isNaN(num) && num >= 1 && num <= 240) {
+          setPreset(app.mode, num);
+          toast(`Timer set to ${num} minutes!`);
+        } else {
+          toast('Please enter a valid number between 1 and 240.');
+        }
+      });
+    }
+
+    function toggleTimer() {
+      if (app.running) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      if (app.remaining <= 0) {
+        app.remaining = (app.durations[app.mode] || 25) * 60;
+      }
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(() => {});
+      }
+      app.running = true;
+      app.endTime = Date.now() + app.remaining * 1000;
+      document.getElementById('start-btn').textContent = 'Pause';
+      app.timerId = setInterval(() => {
+        const diff = Math.max(0, Math.round((app.endTime - Date.now()) / 1000));
+        app.remaining = diff;
+        renderClock();
+
+        const totalSecs = (app.durations[app.mode] || 25) * 60;
+        if (app.mode === 'focus' && totalSecs >= 2400 && !app.midAlerted && app.remaining <= Math.floor(totalSecs / 2) && app.remaining > 0) {
+          app.midAlerted = true;
+          toast(`Halfway through your block, ${young()}! Keep your heart ablaze!`);
+        }
+
+        if (app.remaining <= 0) {
+          finishTimerSession();
+        }
+      }, 250);
+    }
+
+    function pauseTimer() {
+      app.running = false;
+      app.endTime = null;
+      clearInterval(app.timerId);
+      document.getElementById('start-btn').textContent = 'Ignite Focus';
+      renderClock();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      app.remaining = (app.durations[app.mode] || 25) * 60;
+      app.midAlerted = false;
+      renderClock();
+    }
+
+    function finishTimerSession() {
+      pauseTimer();
+      playChime();
+      const sessionMins = app.durations[app.mode] || 25;
+      if (app.mode === 'focus') {
+        recordDailyFlame();
+        app.mins += sessionMins;
+        localStorage.setItem('rf_mins', String(app.mins));
+        updateRankUI();
+        toast(`Umai! +${sessionMins} Pts earned for "${app.activeBlock}", ${young()}!`);
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('Rengoku Focus Complete!', {
+            body: `Magnificent work, ${young()}! +${sessionMins} Pts earned.`
+          });
+        }
+      } else {
+        toast(`Break complete, ${young()}! Ready to ignite again?`);
+      }
+      app.remaining = sessionMins * 60;
+      app.midAlerted = false;
+      renderClock();
+    }
+
+    function renderDayPills() {
+      const box = document.getElementById('day-pills');
+      if (!box) return;
+      box.innerHTML = DAYS.map((d) => {
+        const active = d === app.selectedDay;
+        return `<button onclick="selectDay('${d}')" class="px-2.5 py-1 rounded-full text-xs font-semibold ${active ? 'flame-cta text-white' : 'm3-tonal text-amber-200/80'}">${d}</button>`;
+      }).join('');
+    }
+
+    function selectDay(day) {
+      app.selectedDay = day;
+      renderDayPills();
+      renderSlots();
+    }
+
+    function addSlot(e) {
+      e.preventDefault();
+      const time = document.getElementById('slot-time').value.trim();
+      const title = document.getElementById('slot-title').value.trim();
+      const mins = parseInt(document.getElementById('slot-mins').value, 10) || 60;
+      if (!time || !title) return;
+      app.slots.push({ id: Date.now(), day: app.selectedDay, time, title, mins });
+      localStorage.setItem('rf_slots', JSON.stringify(app.slots));
+      document.getElementById('slot-time').value = '';
+      document.getElementById('slot-title').value = '';
+      renderSlots();
+      toast(`Added "${title}" to ${app.selectedDay}!`);
+    }
+
+    function loadSlotToTimer(id) {
+      const s = app.slots.find((x) => x.id === id);
+      if (!s) return;
+      app.activeBlock = s.title;
+      document.getElementById('active-block-label').textContent = `Block: ${s.title}`;
+      setPreset('focus', s.mins);
+      toast(`Loaded "${s.title}" (${s.mins}m) into timer!`);
+    }
+
+    function deleteSlot(id) {
+      app.slots = app.slots.filter((x) => x.id !== id);
+      localStorage.setItem('rf_slots', JSON.stringify(app.slots));
+      renderSlots();
+    }
+
+    function renderSlots() {
+      const list = document.getElementById('slots-list');
+      if (!list) return;
+      const daySlots = app.slots.filter((s) => s.day === app.selectedDay);
+      if (!daySlots.length) {
+        list.innerHTML = `<p class="text-xs text-amber-200/50 py-3 text-center">No blocks scheduled for ${app.selectedDay}. Add one above!</p>`;
+        return;
+      }
+      list.innerHTML = daySlots.map((s) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-flame-bg/85 border border-amber-500/15 text-xs">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="font-mono text-[11px] text-flame-gold shrink-0">${escapeHtml(s.time)}</span>
+            <span class="font-medium text-amber-50 truncate">${escapeHtml(s.title)}</span>
+            <span class="text-[11px] text-amber-200/60 shrink-0">(${s.mins}m)</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="loadSlotToTimer(${s.id})" class="px-2.5 py-1 rounded-full bg-flame-gold/15 border border-flame-gold/35 text-flame-gold text-[11px] font-semibold hover:bg-flame-gold/25">Load</button>
+            <button onclick="deleteSlot(${s.id})" class="p-1 text-amber-200/45 hover:text-red-400">
+              <span class="material-symbols-outlined icon-delete text-sm"></span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function startCourageRitual() {
+      const modal = document.getElementById('courage-modal');
+      const secEl = document.getElementById('courage-sec');
+      const phaseEl = document.getElementById('courage-phase');
+      const guideEl = document.getElementById('courage-guidance');
+      const orbEl = document.getElementById('courage-orb');
+
+      let secs = 20;
+      secEl.textContent = '20';
+      phaseEl.textContent = 'Inhale Courage';
+      guideEl.textContent = `Plant both feet firmly, lift your chin, and breathe deep into your diaphragm, ${young()}.`;
+      orbEl.style.transform = 'scale(1.18)';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      clearInterval(app.courageTimer);
+      app.courageTimer = setInterval(() => {
+        secs -= 1;
+        secEl.textContent = String(Math.max(0, secs));
+        if (secs === 14) {
+          phaseEl.textContent = 'Hold Your Flame';
+          guideEl.textContent = 'Your voice has worth. Never shrink yourself to fit into a quiet room.';
+          orbEl.style.transform = 'scale(1.25)';
+        } else if (secs === 8) {
+          phaseEl.textContent = 'Exhale Doubt';
+          guideEl.textContent = 'Release hesitation. Prepare to speak clearly, honestly, and with pride.';
+          orbEl.style.transform = 'scale(0.95)';
+        } else if (secs <= 0) {
+          completeCourageEarly();
+        }
+      }, 1000);
+    }
+
+    function closeCourageModal() {
+      clearInterval(app.courageTimer);
+      const modal = document.getElementById('courage-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function completeCourageEarly() {
+      closeCourageModal();
+      logConfidenceRep();
+    }
+
+    function logConfidenceRep() {
+      recordDailyFlame();
+      app.voices += 1;
+      localStorage.setItem('rf_voices', String(app.voices));
+      updateRankUI();
+      playChime();
+      toast(`Magnificent courage, ${young()}! +20 Pts for speaking boldly!`);
+    }
+
+    function generateRengokuReply(userText) {
+      const msg = userText.toLowerCase();
+      const y = young();
+
+      if (msg.includes('lazy') || msg.includes('procrastinat') || msg.includes('tired') || msg.includes('don\'t want') || msg.includes('dont want') || msg.includes('skip')) {
+        const pool = [
+          `Hah! I hear you, ${y}—and I appreciate your honesty in admitting it! Now listen closely: laziness is merely fog before the morning sun. Stand up right this second, roll your shoulders back, take one deep breath, and give me just ten minutes of honest effort. Once your blade starts moving, the fire catches!`,
+          `No excuses today, ${y}! Even when my own limbs ached after endless swings, I never let comfort decide my worth. You are stronger than a passing mood! Wash your face, sit tall, and conquer the very first task in front of you!`,
+          `Feeling sluggish does not make you weak, ${y}—surrendering to it does! Set your heart ablaze! Stand up, stretch your spine, and attack your work with a loud, cheerful spirit!`
+        ];
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      if (msg.includes('workout') || msg.includes('exercise') || msg.includes('kathak') || msg.includes('basketball') || msg.includes('train') || msg.includes('consistent')) {
+        const pool = [
+          `Umai! That is the spirit I love to hear, ${y}! A strong body carries a strong heart. Whether it is Kathak footwork, basketball drills, or conditioning, show up every single day without bargaining with yourself. Sweat is proof that your discipline is alive!`,
+          `Consistency is the truest form of strength, ${y}! Anyone can train when they feel inspired, but a true warrior trains on ordinary days too. Lace up, keep your posture proud, and finish every single rep honestly!`,
+          `Give your workout everything you have, ${y}! When your legs burn on the court or during practice, smile and push through—that exact moment is where your limits shatter!`
+        ];
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      if (msg.includes('honest') || msg.includes('righteous') || msg.includes('truth') || msg.includes('lie') || msg.includes('cheat') || msg.includes('right thing')) {
+        const pool = [
+          `Never bend your principles for convenience, ${y}! To be righteous means doing what is right even when nobody is watching and even when it costs you comfort. Keep your conscience spotless and your word unbreakable!`,
+          `Honesty starts with yourself, ${y}! When you are truthful about your effort, your mistakes, and your intentions, nothing in this world can shake your dignity. Walk the straight path with your head held high!`,
+          `Mother taught me that those born with strength must use it to protect and uplift others with integrity, ${y}. Stay truthful, stay kind, and never compromise your honor!`
+        ];
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      if (msg.includes('speak') || msg.includes('voice') || msg.includes('shy') || msg.includes('quiet') || msg.includes('afraid') || msg.includes('hesitat') || msg.includes('nervous')) {
+        const pool = [
+          `Speak from your diaphragm, ${y}! Your thoughts and your voice carry weight. Never shrink yourself to make others comfortable—plant both feet on the ground, look ahead, and let your words ring out clearly!`,
+          `Courage is not the absence of hesitation, ${y}—it is speaking the truth even while your heart beats fast! Take a deep breath, lift your chin, and let your voice be heard!`,
+          `Hah! Next time you feel hesitant, imagine me standing right behind your shoulder cheering you on, ${y}! Speak boldly and never apologize for taking up space!`
+        ];
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      if (msg.includes('study') || msg.includes('exam') || msg.includes('academic') || msg.includes('focus')) {
+        const pool = [
+          `Sharpen your mind just as a swordsman sharpens his Nichirin blade, ${y}! Close every distraction, set the Dojo timer, and read every page with fierce focus. You are capable of tremendous mastery!`,
+          `Every hour of focused study is a brick in your fortress, ${y}! Do not rush—understand deeply, stay honest with what you know, and keep pressing forward!`
+        ];
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      if (msg.includes('sad') || msg.includes('cry') || msg.includes('fail') || msg.includes('lost') || msg.includes('doubt') || msg.includes('not enough') || msg.includes('weak')) {
+        const pool = [
+          `Listen to me carefully, ${y}! No matter how devastated you feel by your own weakness or setbacks, set your heart ablaze! Grit your teeth and look straight ahead—time will not wait for you to grieve, so keep moving forward with pride!`,
+          `You are never alone on this path, ${y}! Even when you stumble, getting back onto your feet with an honest heart makes you stronger than before. Dry your eyes, breathe deep, and stand tall beside me!`
+        ];
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      const generalPool = [
+        `I am right here with you, ${y}! Whatever stands before you today—be honest, reject laziness, train your body, and set your heart ablaze! What is the very next duty you will conquer?`,
+        `Hah! Good to hear from you, ${y}! Remember: stand tall, speak truthfully, and never take shortcuts when nobody is looking. Let us make today a day you can look back on with pride!`,
+        `Keep your eyes fixed straight ahead, ${y}! Every honest minute of study, every disciplined workout, and every courageous word moves you closer to mastery. I believe in you wholeheartedly!`
+      ];
+      return generalPool[Math.floor(Math.random() * generalPool.length)];
+    }
+
+    function sendMentorMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('mentor-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      pushMentorExchange(text);
+    }
+
+    function quickTalk(text) {
+      pushMentorExchange(text);
+    }
+
+    function pushMentorExchange(userText) {
+      app.chatHistory.push({ role: 'user', text: userText });
+      const reply = generateRengokuReply(userText);
+      app.chatHistory.push({ role: 'rengoku', text: reply });
+      if (app.chatHistory.length > 40) app.chatHistory = app.chatHistory.slice(-40);
+      localStorage.setItem('rf_chat_history', JSON.stringify(app.chatHistory));
+      renderMentorChat();
+    }
+
+    function clearMentorChat() {
+      app.chatHistory = [];
+      localStorage.removeItem('rf_chat_history');
+      renderMentorChat();
+    }
+
+    function renderMentorChat() {
+      const box = document.getElementById('mentor-messages');
+      if (!box) return;
+      if (!app.chatHistory.length) {
+        app.chatHistory = [
+          {
+            role: 'rengoku',
+            text: `Hah! Welcome, ${young()}! Tell me honestly how your training, studies, and spirit are faring today. If laziness is creeping in, we will burn it away together!`
+          }
+        ];
+      }
+      const activeImg = app.rengokuImages[app.activeImageIdx];
+      const avatarHtml = activeImg
+        ? `<img src="${activeImg.url}" alt="Rengoku" class="w-8 h-8 rounded-full object-cover border border-flame-gold/60 shrink-0" />`
+        : `<div class="w-8 h-8 rounded-full bg-flame-primary/30 border border-flame-gold/50 flex items-center justify-center shrink-0"><span class="material-symbols-outlined icon-fire text-sm text-flame-gold"></span></div>`;
+
+      box.innerHTML = app.chatHistory.map((m) => {
+        if (m.role === 'user') {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-flame-primary/30 border border-flame-gold/30 text-xs sm:text-sm text-amber-50">
+                ${escapeHtml(m.text)}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex items-start gap-2.5">
+            ${avatarHtml}
+            <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-flame-bg/95 border border-flame-gold/25 space-y-1">
+              <div class="text-[11px] font-semibold text-flame-gold">Kyojuro Rengoku</div>
+              <p class="text-xs sm:text-sm text-amber-50/95 leading-relaxed">${escapeHtml(m.text)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getRengokuJournalReply(tag, mood) {
+      if (mood === 'Need Encouragement') {
+        return `"Do not be discouraged, ${young()}! Even a single ember can light a dark room. Rest your heart, breathe steady, and take the next small step forward!"`;
+      }
+      if (tag === 'Bold Voice') {
+        return `"Magnificent courage, ${young()}! Speaking up takes true heart—let your voice ring out with clarity and pride!"`;
+      }
+      if (tag === 'Kathak' || tag === 'Basketball') {
+        return `"I can feel your energy all the way from the training grounds, ${young()}! Keep honing your rhythm, footwork, and spirit!"`;
+      }
+      return `"Well recorded, ${young()}! Consistent daily reflection sharpens both your mind and your flame!"`;
+    }
+
+    function saveReflection(e) {
+      e.preventDefault();
+      const input = document.getElementById('reflection-input');
+      const tag = document.getElementById('journal-tag').value;
+      const mood = document.getElementById('journal-mood').value;
+      const text = input.value.trim();
+      if (!text) return;
+
+      recordDailyFlame();
+      const entry = {
+        id: Date.now(),
+        date: new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }),
+        tag,
+        mood,
+        text,
+        reply: getRengokuJournalReply(tag, mood)
+      };
+
+      app.journalEntries.unshift(entry);
+      app.lastReflection = text;
+      app.reflections += 1;
+
+      localStorage.setItem('rf_journal_entries', JSON.stringify(app.journalEntries));
+      localStorage.setItem('rf_last_reflection', app.lastReflection);
+      localStorage.setItem('rf_reflections', String(app.reflections));
+
+      input.value = '';
+      renderJournalEntries();
+      updateRankUI();
+      toast(`Journal scroll sealed, ${young()}! +15 Pts!`);
+    }
+
+    function deleteJournalEntry(id) {
+      app.journalEntries = app.journalEntries.filter((x) => x.id !== id);
+      localStorage.setItem('rf_journal_entries', JSON.stringify(app.journalEntries));
+      renderJournalEntries();
+    }
+
+    function renderJournalEntries() {
+      const countEl = document.getElementById('journal-count');
+      const listEl = document.getElementById('journal-entries-list');
+      if (countEl) countEl.textContent = String(app.journalEntries.length);
+      if (!listEl) return;
+
+      if (!app.journalEntries.length) {
+        listEl.innerHTML = `<p class="text-xs text-amber-200/50 py-10 text-center border border-dashed border-amber-500/20 rounded-2xl">No journal scrolls yet, ${young()}. Write your first daily entry on the left!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = app.journalEntries.map((item) => `
+        <article class="p-4 rounded-2xl bg-flame-bg/90 border border-flame-gold/20 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-flame-primary/25 text-flame-gold text-[10px] font-bold uppercase tracking-wider">${escapeHtml(item.tag)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/5 text-amber-200/80 text-[10px] font-semibold">${escapeHtml(item.mood)}</span>
+              <span class="text-[10px] text-amber-200/50 ml-1">${escapeHtml(item.date)}</span>
+            </div>
+            <button onclick="deleteJournalEntry(${item.id})" class="p-1 text-amber-200/45 hover:text-red-400" title="Delete Entry">
+              <span class="material-symbols-outlined icon-delete text-sm"></span>
+            </button>
+          </div>
+          <p class="text-xs text-amber-50/95 leading-relaxed whitespace-pre-line">${escapeHtml(item.text)}</p>
+          <div class="pt-2 border-t border-amber-500/10">
+            <p class="font-serif italic text-sm text-flame-gold/95 leading-snug">${escapeHtml(item.reply)}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('task-input');
+      const title = input.value.trim();
+      if (!title) return;
+      app.tasks.unshift({ id: Date.now(), title, done: false });
+      localStorage.setItem('rf_tasks', JSON.stringify(app.tasks));
+      input.value = '';
+      renderTasks();
+    }
+
+    function toggleTask(id) {
+      const t = app.tasks.find((x) => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      if (t.done) {
+        recordDailyFlame();
+        app.doneTasks += 1;
+        toast(`Commitment fulfilled, ${young()}! +15 Pts!`);
+      } else {
+        app.doneTasks = Math.max(0, app.doneTasks - 1);
+      }
+      localStorage.setItem('rf_tasks', JSON.stringify(app.tasks));
+      localStorage.setItem('rf_done', String(app.doneTasks));
+      renderTasks();
+      updateRankUI();
+    }
+
+    function deleteTask(id) {
+      app.tasks = app.tasks.filter((x) => x.id !== id);
+      localStorage.setItem('rf_tasks', JSON.stringify(app.tasks));
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('tasks-list');
+      const counter = document.getElementById('tasks-counter');
+      const doneCount = app.tasks.filter((x) => x.done).length;
+      if (counter) counter.textContent = `${doneCount} / ${app.tasks.length} Done`;
+      if (!list) return;
+
+      if (!app.tasks.length) {
+        list.innerHTML = `<p class="text-xs text-amber-200/50 py-3 text-center">No commitments listed today. Add one above!</p>`;
+        return;
+      }
+
+      list.innerHTML = app.tasks.map((t) => `
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-flame-bg/85 border border-amber-500/15 text-xs">
+          <button onclick="toggleTask(${t.id})" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+            <span class="material-symbols-outlined text-base ${t.done ? 'icon-check-on text-flame-gold' : 'icon-check-off text-amber-200/40'}"></span>
+            <span class="${t.done ? 'line-through text-amber-200/45' : 'text-amber-50 font-medium'} truncate">${escapeHtml(t.title)}</span>
+          </button>
+          <button onclick="deleteTask(${t.id})" class="p-1 text-amber-200/45 hover:text-red-400">
+            <span class="material-symbols-outlined icon-delete text-sm"></span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openRanksModal() {
+      const pts = computePoints();
+      const currentIdx = getRankIndex(pts);
+      const list = document.getElementById('ranks-list');
+      list.innerHTML = RANKS.map((r, i) => {
+        const unlocked = pts >= r.pts;
+        const isCurrent = i === currentIdx;
+        return `
+          <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl ${isCurrent ? 'bg-flame-primary/25 border border-flame-gold/60' : unlocked ? 'bg-flame-bg/90 border border-flame-gold/25' : 'bg-black/30 border border-white/5 opacity-65'} text-xs">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-[11px] text-flame-gold">#${i + 1}</span>
+              <span class="font-display font-bold text-amber-50">${r.name}</span>
+              ${isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-flame-gold text-[#1A0E0A] text-[9px] font-black uppercase">Current</span>' : ''}
+            </div>
+            <span class="font-mono text-[11px] text-flame-gold">${r.pts.toLocaleString()} Pts</span>
+          </div>
+        `;
+      }).join('');
+      const modal = document.getElementById('ranks-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function spawnEmbers() {
+      const layer = document.getElementById('ember-layer');
+      for (let i = 0; i < 42; i++) {
+        const el = document.createElement('span');
+        el.className = 'ember';
+        const size = 2.5 + Math.random() * 5.5;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.animationDuration = `${11 + Math.random() * 13}s`;
+        el.style.animationDelay = `${Math.random() * 9}s`;
+        el.style.setProperty('--drift', `${(Math.random() - 0.5) * 90}px`);
+        layer.appendChild(el);
+      }
+    }
+
+    function toggleFireAudio() {
+      if (app.fireAudioOn) {
+        stopFireAudio();
+      } else {
+        startFireAudio();
+      }
+    }
+
+    function startFireAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const bufferSize = ctx.sampleRate * 3;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (lastOut + 0.03 * white) / 1.03;
+          lastOut = data[i];
+          data[i] *= 2.8;
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        noise.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 260;
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.value = 0.24;
+
+        noise.connect(filter);
+        filter.connect(masterGain);
+        masterGain.connect(ctx.destination);
+        noise.start();
+
+        app.fireAudioCtx = ctx;
+        app.fireGainNode = masterGain;
+        app.fireAudioOn = true;
+
+        app.crackleTimer = setInterval(() => {
+          if (!app.fireAudioOn || !app.fireAudioCtx) return;
+          if (Math.random() > 0.35) {
+            const popOsc = ctx.createBufferSource();
+            const popLen = Math.floor(ctx.sampleRate * (0.012 + Math.random() * 0.025));
+            const popBuf = ctx.createBuffer(1, popLen, ctx.sampleRate);
+            const popData = popBuf.getChannelData(0);
+            for (let j = 0; j < popLen; j++) {
+              popData[j] = (Math.random() * 2 - 1) * Math.exp(-j / (popLen * 0.35));
+            }
+            popOsc.buffer = popBuf;
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 900 + Math.random() * 1800;
+            const popGain = ctx.createGain();
+            popGain.gain.value = 0.08 + Math.random() * 0.16;
+            popOsc.connect(bp);
+            bp.connect(popGain);
+            popGain.connect(ctx.destination);
+            popOsc.start();
+          }
+        }, 280);
+
+        document.getElementById('fire-audio-icon').textContent = 'local_fire_department';
+        document.getElementById('fire-audio-label').textContent = 'Fire On';
+        toast('Crackling hearth fire ignited.');
+      } catch (e) {
+        toast('Could not start hearth audio.');
+      }
+    }
+
+    function stopFireAudio() {
+      app.fireAudioOn = false;
+      clearInterval(app.crackleTimer);
+      if (app.fireAudioCtx) {
+        app.fireAudioCtx.close().catch(() => {});
+        app.fireAudioCtx = null;
+      }
+      document.getElementById('fire-audio-icon').className = 'material-symbols-outlined icon-vol-off text-sm text-flame-gold';
+      document.getElementById('fire-audio-label').textContent = 'Hearth Fire';
+    }
+
+    function initPWA() {
+      try {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#180D0A"/><circle cx="96" cy="96" r="64" fill="#FF5722"/><circle cx="96" cy="96" r="34" fill="#FFD54F"/></svg>`;
+        const iconUrl = `data:image/svg+xml;base64,${btoa(svgIcon)}`;
+        const manifest = {
+          name: 'Rengoku Focus PWA',
+          short_name: 'RengokuFocus',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#180D0A',
+          theme_color: '#180D0A',
+          icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }]
+        };
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+        document.head.appendChild(link);
+      } catch (e) {}
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('install-btn').classList.remove('hidden');
+      });
+    }
+
+    async function triggerInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('install-btn').classList.add('hidden');
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.14, ctx.currentTime + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.14);
+          osc.stop(ctx.currentTime + i * 0.14 + 0.56);
+        });
+      } catch (e) {}
+    }
+
+    function playPromotionFanfare() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [392.0, 493.88, 587.33, 783.99, 987.77, 1174.66];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = i >= 3 ? 'sawtooth' : 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + i * 0.12 + 0.85);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.12);
+          osc.stop(ctx.currentTime + i * 0.12 + 0.86);
+        });
+      } catch (e) {}
+    }
+
+    function openVaultDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open('RengokuVaultDB', 3);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('videos')) {
+            db.createObjectStore('videos', { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains('images')) {
+            db.createObjectStore('images', { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains('portraits')) {
+            db.createObjectStore('portraits', { keyPath: 'role' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadSpeechPortraits() {
+      try {
+        const db = await openVaultDB();
+        const tx = db.transaction('portraits', 'readonly');
+        const req = tx.objectStore('portraits').getAll();
+        req.onsuccess = () => {
+          const list = req.result || [];
+          list.forEach((item) => {
+            if (item.role === 'kyojuro' || item.role === 'ruka') {
+              app.portraits[item.role] = URL.createObjectURL(item.blob);
+            }
+          });
+          renderSpeechPortraits();
+        };
+      } catch (e) {}
+    }
+
+    async function handlePortraitUpload(e, role) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const db = await openVaultDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction('portraits', 'readwrite');
+          tx.objectStore('portraits').put({ role, blob: file });
+          tx.oncomplete = res;
+          tx.onerror = rej;
+        });
+        if (app.portraits[role]) URL.revokeObjectURL(app.portraits[role]);
+        app.portraits[role] = URL.createObjectURL(file);
+        renderSpeechPortraits();
+        toast(`${role === 'kyojuro' ? 'Kyojuro Rengoku' : 'Ruka Rengoku'} portrait updated!`);
+      } catch (err) {
+        toast('Could not save portrait offline.');
+      }
+      e.target.value = '';
+    }
+
+    function renderSpeechPortraits() {
+      const kEl = document.getElementById('kyojuro-speech-portrait');
+      const rEl = document.getElementById('ruka-speech-portrait');
+      if (kEl && app.portraits.kyojuro) {
+        kEl.innerHTML = `<img src="${app.portraits.kyojuro}" alt="Kyojuro Rengoku" class="w-full h-full object-cover" />`;
+      }
+      if (rEl && app.portraits.ruka) {
+        rEl.innerHTML = `<img src="${app.portraits.ruka}" alt="Ruka Rengoku" class="w-full h-full object-cover" />`;
+      }
+    }
+
+    async function loadRengokuImages() {
+      try {
+        const db = await openVaultDB();
+        const tx = db.transaction('images', 'readonly');
+        const req = tx.objectStore('images').getAll();
+        req.onsuccess = () => {
+          const items = req.result || [];
+          app.rengokuImages = items.map((x) => ({
+            id: x.id,
+            name: x.name,
+            url: URL.createObjectURL(x.blob)
+          }));
+          if (app.activeImageIdx >= app.rengokuImages.length) {
+            app.activeImageIdx = 0;
+          }
+          renderRengokuImages();
+        };
+      } catch (e) {}
+    }
+
+    async function handleRengokuImageUpload(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      try {
+        const db = await openVaultDB();
+        for (const file of files) {
+          const id = Date.now() + Math.random();
+          const record = { id, name: file.name, blob: file };
+          await new Promise((res, rej) => {
+            const tx = db.transaction('images', 'readwrite');
+            tx.objectStore('images').put(record);
+            tx.oncomplete = res;
+            tx.onerror = rej;
+          });
+          app.rengokuImages.push({
+            id,
+            name: file.name,
+            url: URL.createObjectURL(file)
+          });
+        }
+        app.activeImageIdx = app.rengokuImages.length - 1;
+        localStorage.setItem('rf_active_img_idx', String(app.activeImageIdx));
+        renderRengokuImages();
+        toast(`Uploaded ${files.length} Rengoku image(s) offline!`);
+      } catch (err) {
+        toast('Could not save image offline.');
+      }
+      e.target.value = '';
+    }
+
+    function selectRengokuImage(idx) {
+      app.activeImageIdx = idx;
+      localStorage.setItem('rf_active_img_idx', String(idx));
+      renderRengokuImages();
+    }
+
+    async function deleteRengokuImage(id) {
+      try {
+        const db = await openVaultDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction('images', 'readwrite');
+          tx.objectStore('images').delete(id);
+          tx.oncomplete = res;
+          tx.onerror = rej;
+        });
+        const removed = app.rengokuImages.find((x) => x.id === id);
+        if (removed) URL.revokeObjectURL(removed.url);
+        app.rengokuImages = app.rengokuImages.filter((x) => x.id !== id);
+        app.activeImageIdx = 0;
+        localStorage.setItem('rf_active_img_idx', '0');
+        renderRengokuImages();
+      } catch (e) {}
+    }
+
+    function renderRengokuImages() {
+      const active = app.rengokuImages[app.activeImageIdx];
+      const headerAvatar = document.getElementById('header-avatar');
+      const dojoThumb = document.getElementById('dojo-rengoku-thumb');
+      const mentorHero = document.getElementById('mentor-hero-photo');
+      const galleryStrip = document.getElementById('rengoku-gallery-strip');
+      const shrineGrid = document.getElementById('sanctuary-image-grid');
+
+      if (headerAvatar && active) {
+        headerAvatar.innerHTML = `<img src="${active.url}" alt="Rengoku" class="w-full h-full object-cover" />`;
+      }
+      if (dojoThumb && active) {
+        dojoThumb.innerHTML = `<img src="${active.url}" alt="Rengoku" class="w-full h-full object-cover" />`;
+      }
+      if (mentorHero) {
+        mentorHero.innerHTML = active
+          ? `<img src="${active.url}" alt="Kyojuro Rengoku" class="w-full h-full object-cover" />`
+          : `<span class="material-symbols-outlined icon-fire text-4xl text-flame-gold mb-2"></span><p class="text-xs text-amber-200/80">Upload your favorite Kyojuro Rengoku images to display him here and across your Dojo!</p>`;
+      }
+      if (galleryStrip) {
+        galleryStrip.innerHTML = app.rengokuImages.map((img, i) => `
+          <button onclick="selectRengokuImage(${i})" class="w-12 h-12 rounded-xl overflow-hidden border-2 shrink-0 ${i === app.activeImageIdx ? 'border-flame-gold' : 'border-transparent opacity-70'}">
+            <img src="${img.url}" alt="Rengoku" class="w-full h-full object-cover" />
+          </button>
+        `).join('');
+      }
+      if (shrineGrid) {
+        shrineGrid.innerHTML = app.rengokuImages.length
+          ? app.rengokuImages.map((img, i) => `
+              <div class="relative group aspect-square rounded-xl overflow-hidden border ${i === app.activeImageIdx ? 'border-flame-gold' : 'border-amber-500/20'}">
+                <img onclick="selectRengokuImage(${i})" src="${img.url}" alt="Rengoku" class="w-full h-full object-cover cursor-pointer" />
+                <button onclick="deleteRengokuImage(${img.id})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                  <span class="material-symbols-outlined icon-close text-xs"></span>
+                </button>
+              </div>
+            `).join('')
+          : `<p class="col-span-4 text-xs text-amber-200/50 py-3 text-center">No Rengoku photos uploaded yet. Add your favorites above!</p>`;
+      }
+      renderMentorChat();
+    }
+
+    async function loadVaultVideos() {
+      try {
+        const db = await openVaultDB();
+        const tx = db.transaction('videos', 'readonly');
+        const store = tx.objectStore('videos');
+        const req = store.getAll();
+        req.onsuccess = () => {
+          app.videos = req.result || [];
+          renderVideoPlaylist();
+        };
+      } catch (e) {}
+    }
+
+    async function handleVideoUpload(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const spaceLeft = 15 - app.videos.length;
+      if (spaceLeft <= 0) {
+        toast('Vault full (15/15 videos). Remove one to add more.');
+        return;
+      }
+      const toAdd = files.slice(0, spaceLeft);
+      try {
+        const db = await openVaultDB();
+        for (const file of toAdd) {
+          const item = { id: Date.now() + Math.random(), name: file.name, blob: file };
+          await new Promise((res, rej) => {
+            const tx = db.transaction('videos', 'readwrite');
+            tx.objectStore('videos').put(item);
+            tx.oncomplete = res;
+            tx.onerror = rej;
+          });
+          app.videos.push(item);
+        }
+        renderVideoPlaylist();
+        if (app.videos.length && !app.activeVideoId) {
+          playVaultVideo(app.videos[app.videos.length - 1].id);
+        }
+        toast(`Saved ${toAdd.length} video(s) offline to your vault!`);
+      } catch (err) {
+        toast('Could not store video in browser storage.');
+      }
+      e.target.value = '';
+    }
+
+    function playVaultVideo(id) {
+      const item = app.videos.find((v) => v.id === id);
+      if (!item) return;
+      if (app.activeVideoUrl) URL.revokeObjectURL(app.activeVideoUrl);
+      app.activeVideoId = id;
+      app.activeVideoUrl = URL.createObjectURL(item.blob);
+      const wrap = document.getElementById('video-player-wrap');
+      const player = document.getElementById('vault-player');
+      document.getElementById('now-playing-title').textContent = item.name;
+      wrap.classList.remove('hidden');
+      player.src = app.activeVideoUrl;
+      player.play().catch(() => {});
+      renderVideoPlaylist();
+    }
+
+    async function deleteVaultVideo(id) {
+      try {
+        const db = await openVaultDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction('videos', 'readwrite');
+          tx.objectStore('videos').delete(id);
+          tx.oncomplete = res;
+          tx.onerror = rej;
+        });
+        app.videos = app.videos.filter((v) => v.id !== id);
+        if (app.activeVideoId === id) {
+          app.activeVideoId = null;
+          document.getElementById('video-player-wrap').classList.add('hidden');
+          document.getElementById('vault-player').pause();
+        }
+        renderVideoPlaylist();
+        toast('Video removed from vault.');
+      } catch (e) {}
+    }
+
+    function renderVideoPlaylist() {
+      document.getElementById('video-count').textContent = String(app.videos.length);
+      const list = document.getElementById('video-playlist');
+      if (!app.videos.length) {
+        list.innerHTML = `<p class="text-xs text-amber-200/50 py-8 text-center border border-dashed border-amber-500/20 rounded-2xl">Upload up to 15 downloaded YouTube motivation clips here so they play offline anytime!</p>`;
+        return;
+      }
+      list.innerHTML = app.videos.map((v, idx) => {
+        const active = v.id === app.activeVideoId;
+        return `
+          <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl ${active ? 'bg-flame-primary/25 border border-flame-gold/50' : 'bg-flame-bg/85 border border-amber-500/15'} text-xs">
+            <button onclick="playVaultVideo(${v.id})" class="flex items-center gap-2 text-left flex-1 min-w-0">
+              <span class="font-mono text-[11px] text-flame-gold">#${idx + 1}</span>
+              <span class="truncate font-semibold text-amber-50">${escapeHtml(v.name)}</span>
+            </button>
+            <button onclick="deleteVaultVideo(${v.id})" class="p-1 text-amber-200/50 hover:text-red-400">
+              <span class="material-symbols-outlined icon-delete text-sm"></span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportScroll() {
+      const data = {
+        name: app.name,
+        mins: app.mins,
+        doneTasks: app.doneTasks,
+        voices: app.voices,
+        reflections: app.reflections,
+        whyIFight: app.whyIFight,
+        lastReflection: app.lastReflection,
+        journalEntries: app.journalEntries,
+        streak: app.streak,
+        lastActiveDate: app.lastActiveDate,
+        durations: app.durations,
+        tasks: app.tasks,
+        slots: app.slots
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `rengoku-focus-scroll-${app.name.toLowerCase()}.json`;
+      a.click();
+      toast('Progress Scroll downloaded!');
+    }
+
+    function importScroll(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = JSON.parse(reader.result);
+          if (typeof d.name === 'string' && d.name.trim()) {
+            app.name = d.name.trim();
+            localStorage.setItem('rf_name', app.name);
+          }
+          if (typeof d.mins === 'number' && Number.isFinite(d.mins)) {
+            app.mins = Math.max(0, Math.floor(d.mins));
+            localStorage.setItem('rf_mins', String(app.mins));
+          }
+          if (typeof d.doneTasks === 'number' && Number.isFinite(d.doneTasks)) {
+            app.doneTasks = Math.max(0, Math.floor(d.doneTasks));
+            localStorage.setItem('rf_done', String(app.doneTasks));
+          }
+          if (typeof d.voices === 'number' && Number.isFinite(d.voices)) {
+            app.voices = Math.max(0, Math.floor(d.voices));
+            localStorage.setItem('rf_voices', String(app.voices));
+          }
+          if (typeof d.reflections === 'number' && Number.isFinite(d.reflections)) {
+            app.reflections = Math.max(0, Math.floor(d.reflections));
+            localStorage.setItem('rf_reflections', String(app.reflections));
+          }
+          if (typeof d.whyIFight === 'string' && d.whyIFight.trim()) {
+            app.whyIFight = d.whyIFight.trim();
+            localStorage.setItem('rf_vow', app.whyIFight);
+          }
+          if (typeof d.lastReflection === 'string') {
+            app.lastReflection = d.lastReflection;
+            localStorage.setItem('rf_last_reflection', app.lastReflection);
+          }
+          if (Array.isArray(d.journalEntries)) {
+            app.journalEntries = d.journalEntries;
+            localStorage.setItem('rf_journal_entries', JSON.stringify(app.journalEntries));
+          }
+          if (d.durations && typeof d.durations === 'object') {
+            app.durations = {
+              focus: Number.isFinite(Number(d.durations.focus)) && Number(d.durations.focus) >= 1 && Number(d.durations.focus) <= 240 ? Number(d.durations.focus) : app.durations.focus,
+              short: Number.isFinite(Number(d.durations.short)) && Number(d.durations.short) >= 1 && Number(d.durations.short) <= 240 ? Number(d.durations.short) : app.durations.short,
+              long: Number.isFinite(Number(d.durations.long)) && Number(d.durations.long) >= 1 && Number(d.durations.long) <= 240 ? Number(d.durations.long) : app.durations.long
+            };
+            localStorage.setItem('rf_durations', JSON.stringify(app.durations));
+            pauseTimer();
+            app.remaining = (app.durations[app.mode] || 25) * 60;
+            app.midAlerted = false;
+            renderClock();
+          }
+
+          const evaluated = evaluateStreakState(d.streak, d.lastActiveDate, formatLocalYMD(new Date()));
+          app.streak = evaluated.streak;
+          app.lastActiveDate = evaluated.lastActiveDate;
+          localStorage.setItem('rf_streak', String(app.streak));
+          if (app.lastActiveDate) {
+            localStorage.setItem('rf_last_date', app.lastActiveDate);
+          } else {
+            localStorage.removeItem('rf_last_date');
+          }
+
+          if (Array.isArray(d.tasks)) {
+            app.tasks = d.tasks;
+            localStorage.setItem('rf_tasks', JSON.stringify(app.tasks));
+          }
+          if (Array.isArray(d.slots)) {
+            app.slots = d.slots;
+            localStorage.setItem('rf_slots', JSON.stringify(app.slots));
+          }
+          syncNames();
+          renderDayPills();
+          renderSlots();
+          renderTasks();
+          renderJournalEntries();
+          updateRankUI();
+          toast('Progress Scroll restored and streak verified!');
+        } catch (err) {
+          toast('Invalid scroll file.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      verifyDailyStreak();
+      spawnEmbers();
+      initPWA();
+      syncNames();
+      renderClock();
+      renderDayPills();
+      renderSlots();
+      renderTasks();
+      renderJournalEntries();
+      renderMentorChat();
+      updateRankUI();
+      loadVaultVideos();
+      loadRengokuImages();
+      loadSpeechPortraits();
+    });
+  </script>
+</body>
+</html>
